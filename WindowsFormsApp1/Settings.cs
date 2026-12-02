@@ -36,8 +36,15 @@ namespace WindowsFormsApp1
 
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
 
-            comboBox1.SelectedItem = GameSettings.WindowSize.Width + "x" + GameSettings.WindowSize.Height;
 
+            if (GameSettings.Fullscreen)
+            {
+                comboBox1.SelectedItem = "Fullscreen";
+            }
+            else
+            {
+                comboBox1.SelectedItem = GameSettings.WindowSize.Width + "x" + GameSettings.WindowSize.Height;
+            }
             if (comboBox1.SelectedIndex < 0)
             {
                 comboBox1.SelectedIndex = comboBox1.Items.Count - 1;
@@ -76,14 +83,24 @@ namespace WindowsFormsApp1
         {
             string choice = comboBox1.SelectedItem.ToString();
             if (choice == null) return;
+            if (choice == "Fullscreen")
+            {
+               GameSettings.Fullscreen = true;
+            }
             else
             {
                 string[] dimensions = choice.Split('x');
                 int width = int.Parse(dimensions[0]);
                 int height = int.Parse(dimensions[1]);
                 GameSettings.WindowSize = new Size(width, height);
+                GameSettings.Fullscreen = false;
             }
             GameSettings.ApplyToWindow(this);
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

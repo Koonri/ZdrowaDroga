@@ -10,6 +10,7 @@ namespace WindowsFormsApp1
 {
     public static class GameSettings
     {
+        public static bool Fullscreen = true;
         public static Size WindowSize = new Size(1920, 1080);
 
         public static void ApplyToWindow(Form form)
@@ -18,9 +19,19 @@ namespace WindowsFormsApp1
             form.StartPosition = FormStartPosition.Manual;
             form.Size = WindowSize;
             Rectangle area = Screen.PrimaryScreen.WorkingArea;
-            form.Location = new Point(
+            if(Fullscreen)
+            {
+                form.FormBorderStyle = FormBorderStyle.None;
+                form.WindowState = FormWindowState.Maximized;
+            }
+            else
+            {
+                form.WindowState = FormWindowState.Normal;
+                form.Location = new Point(
                 (area.Width - form.Width) / 2,
                 (area.Height - form.Height) / 2);
+            }
+            
 
         }
     }

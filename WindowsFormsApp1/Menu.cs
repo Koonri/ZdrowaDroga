@@ -42,8 +42,8 @@ namespace WindowsFormsApp1
 
         private void StartGame(object sender, EventArgs e)
         {
-            GameScreen gameScreen = new GameScreen();
-            gameScreen.Show();
+            Startgamescreen startGameScreen = new Startgamescreen();
+            startGameScreen.Show();
             this.Hide();
         }
 

@@ -12,7 +12,8 @@ namespace WindowsFormsApp1
     {
         public static bool Fullscreen = true;
         public static Size WindowSize = new Size(1920, 1080);
-
+        public static double StartWeight = 80;   // Przykładowa waga początkowa, zmienna w ekranie startowym gry.
+        public static double GoalWeight = 70;  // Przykładowa waga docelowa, zmienna w ekranie startowym gry.
         public static void ApplyToWindow(Form form)
         {
             form.Size = WindowSize;
